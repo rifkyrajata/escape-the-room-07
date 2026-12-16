@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape the Room — Kasus Kamar 07</title>
+<style>
+:root{--bg:#101827;--panel:#19263a;--panel2:#22334c;--text:#f3f6fb;--muted:#b9c6d8;--accent:#f2b84b;--good:#65d6a0;--bad:#ff8585}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#263954,#101827 60%);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(900px,92%);margin:36px auto;padding-bottom:40px}.hero,.card{background:rgba(25,38,58,.95);border:1px solid #354761;border-radius:18px;padding:24px;box-shadow:0 14px 35px #0004}
+.hero{text-align:center;margin-bottom:18px}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em;font-size:.8rem}.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:8px 0}.hero p{color:var(--muted);max-width:650px;margin:12px auto}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{background:#263a55;border-radius:99px;padding:6px 12px;color:#dce7f5;font-size:.9rem}
+.card{margin-top:16px}.card h2{margin:0 0 10px;font-size:1.3rem}.muted{color:var(--muted)}.scene{border-left:4px solid var(--accent);padding:12px 16px;background:#202f45;border-radius:8px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}.object{background:var(--panel2);border:1px solid #415773;border-radius:13px;padding:16px;text-align:left}.object .emoji{font-size:2rem;display:block;margin-bottom:6px}
+button{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:#182235}button:hover{filter:brightness(1.08)}button.secondary{background:#354b68;color:white}button:disabled{opacity:.5;cursor:not-allowed}
+input{width:100%;padding:12px 14px;border:1px solid #536a88;border-radius:10px;background:#101b2b;color:white;font:inherit;margin:8px 0 12px;letter-spacing:.08em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.feedback{min-height:28px;margin-top:10px;font-weight:700}.good{color:var(--good)}.bad{color:var(--bad)}
+.hidden{display:none!important}.progress{height:8px;background:#34445b;border-radius:99px;overflow:hidden;margin:14px 0}.progress span{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+details{margin-top:14px;background:#202f45;padding:12px 14px;border-radius:10px;color:var(--muted)}summary{cursor:pointer;color:#f3f6fb;font-weight:700}
+footer{text-align:center;color:#91a2b8;font-size:.85rem;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <div class="eyebrow">PERMAINAN TEKA-TEKI MISTERI</div>
+ <h1>ESCAPE THE ROOM</h1><div style="color:var(--accent);font-weight:800">KASUS KAMAR 07</div>
+ <p>Kamu terbangun di kamar hotel tua. Pintu terkunci. Temukan petunjuk, pecahkan teka-teki, dan buka jalan keluar!</p>
+ <div class="stats"><span class="pill">⏱ 10–15 menit</span><span class="pill">👤 1 pemain atau lebih</span><span class="pill">🧩 Kesulitan sedang</span></div>
+</header>
+
+<section class="card" id="intro">
+ <h2>🚪 Misi dimulai</h2>
+ <div class="scene">Pukul 23.07. Lampu kamar berkedip-kedip. Ponselmu tidak mendapat sinyal. Di dinding tertulis: <b>“Tiga angka akan menunjukkan jalan pulang.”</b> Di kamar ada meja, jam dinding yang berhenti, dan sebuah kotak kecil berkunci.</div>
+ <p class="muted">Periksa benda-benda di kamar. Catat jawabanmu dan ikuti petunjuknya. Kamu bisa meminta petunjuk jika buntu.</p>
+ <button onclick="startGame()">Mulai bermain</button>
+</section>
+
+<section class="card hidden" id="game">
+ <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b>PROGRES PENYELIDIKAN</b><span class="muted" id="progressText">0 dari 3 petunjuk</span></div>
+ <div class="progress"><span id="progressBar"></span></div>
+ <div class="grid">
+  <button class="object secondary" onclick="showPuzzle(1)"><span class="emoji">📝</span><b>Catatan di meja</b><br><span class="muted">Periksa petunjuk pertama</span></button>
+  <button class="object secondary" onclick="showPuzzle(2)"><span class="emoji">🕰️</span><b>Jam berhenti</b><br><span class="muted">Periksa angka pada jam</span></button>
+  <button class="object secondary" onclick="showPuzzle(3)"><span class="emoji">🔐</span><b>Kotak berkunci</b><br><span class="muted">Urutkan kartu angka</span></button>
+ </div>
+ <div id="puzzle1" class="scene hidden">
+  <h2>📝 Teka-teki 1 — Catatan di meja</h2>
+  <p>“Aku punya empat kaki, tetapi tidak bisa berjalan. Di atasku ada sesuatu yang menunjukkan waktu. Periksa benda yang selalu berada di bawah jam.”</p>
+  <label for="answer1">Benda apa yang harus kamu periksa?</label>
+  <input id="answer1" placeholder="Ketik jawabanmu…" autocomplete="off">
+  <button onclick="checkText(1)">Periksa jawaban</button><div class="feedback" id="feedback1" aria-live="polite"></div>
+  <details><summary>Minta petunjuk</summary>Petunjuk: benda ini biasanya digunakan untuk meletakkan barang dan memiliki permukaan datar.</details>
+ </div>
+ <div id="puzzle2" class="scene hidden">
+  <h2>🕰️ Teka-teki 2 — Jam berhenti</h2>
+  <p>Jam dinding berhenti tepat pada pukul <b>08.25</b>. Di belakang jam tertulis: “Jumlahkan kedua angka menit, lalu kurangi angka jam.”</p>
+  <p>Hitung: (2 + 5) − 8 = ?</p>
+  <input id="answer2" inputmode="numeric" placeholder="Hasil perhitungan…" autocomplete="off">
+  <button onclick="checkClock()">Periksa jawaban</button><div class="feedback" id="feedback2" aria-live="polite"></div>
+  <details><summary>Minta petunjuk</summary>Jumlahkan 2 dan 5 terlebih dahulu, lalu kurangi hasilnya dengan 8. Perhatikan: hasil negatif ini adalah petunjuk pengalih perhatian.</details>
+ </div>
+ <div id="puzzle3" class="scene hidden">
+  <h2>🔐 Teka-teki 3 — Kotak berkunci</h2>
+  <p>Di dalam laci ada tiga kartu angka: <b>4, 1, dan 6</b>. Pesan kecil berbunyi: “Urutkan dari angka terkecil ke terbesar.”</p>
+  <label for="answer3">Masukkan urutan tiga angka</label>
+  <input id="answer3" inputmode="numeric" maxlength="3" placeholder="Contoh: 123" autocomplete="off">
+  <button onclick="checkCards()">Periksa urutan</button><div class="feedback" id="feedback3" aria-live="polite"></div>
+  <details><summary>Minta petunjuk</summary>Mulailah dari angka yang nilainya paling kecil.</details>
+ </div>
+ <div id="door" class="scene hidden">
+  <h2>🚪 Pintu terakhir</h2>
+  <p>Semua petunjuk penting sudah ditemukan. Kunci kotak menggunakan tiga angka yang telah kamu urutkan.</p>
+  <label for="doorCode">Masukkan kode kotak</label>
+  <input id="doorCode" inputmode="numeric" maxlength="3" placeholder="Kode 3 angka" autocomplete="off">
+  <button onclick="unlockDoor()">Buka kunci</button><div class="feedback" id="doorFeedback" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="card hidden" id="ending">
+ <div style="text-align:center">
+  <div style="font-size:3.5rem">🎉</div><h2>KAMU BERHASIL KELUAR!</h2>
+  <p>Kunci berbunyi klik. Pintu Kamar 07 terbuka perlahan dan udara malam menyambutmu.</p>
+  <p class="good"><b>Misi selesai — kode kotak: 146</b></p>
+  <button onclick="restart()">Main lagi</button>
+ </div>
+</section>
+<footer>Escape the Room • Kasus Kamar 07</footer>
+</main>
+<script>
+let solved={1:false,2:false,3:false};
+function startGame(){document.getElementById('intro').classList.add('hidden');document.getElementById('game').classList.remove('hidden');showPuzzle(1)}
+function showPuzzle(n){[1,2,3].forEach(i=>document.getElementById('puzzle'+i).classList.add('hidden'));document.getElementById('puzzle'+n).classList.remove('hidden');if(n===3 && solved[1]&&solved[2]){} }
+function updateProgress(){let count=Object.values(solved).filter(Boolean).length;document.getElementById('progressText').textContent=count+' dari 3 petunjuk';document.getElementById('progressBar').style.width=(count/3*100)+'%';if(count===3)document.getElementById('door').classList.remove('hidden')}
+function feedback(id,msg,ok){let el=document.getElementById(id);el.textContent=msg;el.className='feedback '+(ok?'good':'bad')}
+function markSolved(n,msg){solved[n]=true;feedback('feedback'+n,msg,true);updateProgress()}
+function checkText(n){let v=document.getElementById('answer1').value.trim().toLowerCase();if(['meja','sebuah meja'].includes(v))markSolved(1,'Benar! Kamu menemukan petunjuk di bawah meja.');else feedback('feedback1','Belum tepat. Coba perhatikan petunjuk tentang empat kaki.',false)}
+function checkClock(){let v=document.getElementById('answer2').value.trim();if(v==='-1'||v==='−1'){markSolved(2,'Benar, hasilnya -1. Catatan detektif: hasil negatif ini adalah pengalih perhatian, bukan angka kode.');}else feedback('feedback2','Belum tepat. Hitung (2 + 5) − 8.',false)}
+function checkCards(){let v=document.getElementById('answer3').value.replace(/\s/g,'');if(v==='146')markSolved(3,'Tepat! Urutan dari terkecil ke terbesar adalah 1–4–6.');else feedback('feedback3','Belum tepat. Susun 1, 4, dan 6 dari yang terkecil.',false)}
+function unlockDoor(){let v=document.getElementById('doorCode').value.replace(/\s/g,'');if(v==='146'&&solved[1]&&solved[2]&&solved[3]){document.getElementById('game').classList.add('hidden');document.getElementById('ending').classList.remove('hidden')}else feedback('doorFeedback','Kode belum cocok. Gunakan urutan kartu angka: 1–4–6.',false)}
+function restart(){solved={1:false,2:false,3:false};['answer1','answer2','answer3','doorCode'].forEach(id=>document.getElementById(id).value='');['feedback1','feedback2','feedback3','doorFeedback'].forEach(id=>{document.getElementById(id).textContent='';document.getElementById(id).className='feedback'});document.getElementById('ending').classList.add('hidden');document.getElementById('game').classList.add('hidden');document.getElementById('intro').classList.remove('hidden');updateProgress()}
+</script>
+</body></html>
